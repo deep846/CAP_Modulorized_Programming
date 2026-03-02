@@ -1,0 +1,4 @@
+ID,code,name,price,createdAt,createdBy,modifiedAt,modifiedBy
+aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa,P-1000,Laptop Pro 14,1499.00,2024-01-05T09:00:00Z,admin,2024-01-05T09:00:00Z,admin
+bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb,P-2000,Wireless Mouse,25.50,2024-01-06T10:30:00Z,admin,2024-01-06T10:30:00Z,admin
+cccccccc-cccc-cccc-cccc-cccccccccccc,P-3000,USB-C Dock,129.99,2024-01-07T14:45:00Z,admin,2024-01-07T14:45:00Z,admin

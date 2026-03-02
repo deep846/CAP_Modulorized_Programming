@@ -1,0 +1,9 @@
+code,symbol,minorUnit,name,descr
+USD,$,2,US Dollar,Primary currency of the United States of America
+EUR,€,2,Euro,Official currency of the Eurozone
+INR,₹,2,Indian Rupee,Official currency of India
+JPY,¥,0,Japanese Yen,Official currency of Japan (no minor units)
+GBP,£,2,British Pound Sterling,Official currency of the United Kingdom
+AUD,$,2,Australian Dollar,Official currency of Australia
+CAD,$,2,Canadian Dollar,Official currency of Canada
+CHF,CHF,2,Swiss Franc,Official currency of Switzerland

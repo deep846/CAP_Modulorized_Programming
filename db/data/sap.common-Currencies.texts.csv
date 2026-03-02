@@ -1,0 +1,20 @@
+code,locale,name,descr
+USD,en,US Dollar,United States Dollar
+USD,hi,अमेरिकी डॉलर,संयुक्त राज्य अमेरिका की आधिकारिक मुद्रा
+USD,de,US-Dollar,Offizielle Währung der Vereinigten Staaten
+
+EUR,en,Euro,Eurozone Currency
+EUR,de,Euro,Offizielle Währung der Eurozone
+EUR,fr,Euro,Monnaie officielle de la zone euro
+
+INR,en,Indian Rupee,Official currency of India
+INR,hi,भारतीय रुपया,भारत की आधिकारिक मुद्रा
+INR,de,Indische Rupie,Offizielle Währung Indiens
+
+JPY,en,Japanese Yen,Official currency of Japan
+JPY,ja,円,日本の公式通貨
+JPY,de,Japanischer Yen,Offizielle Währung Japans
+
+GBP,en,British Pound Sterling,United Kingdom currency
+GBP,de,Britisches Pfund,Offizielle Währung des Vereinigten Königreichs
+GBP,hi,ब्रिटिश पाउंड,यूनाइटेड किंगडम की आधिकारिक मुद्रा

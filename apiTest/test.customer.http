@@ -1,0 +1,136 @@
+@baseUrl = http://localhost:4004/odata/v4/MySalseOrder
+@json = application/json
+
+### Health check (service document)
+GET {{baseUrl}}/
+Accept: application/json
+
+### List existing customers
+GET {{baseUrl}}/Customers?$select=ID,name,email&$orderby=createdAt desc
+Accept: application/json
+
+
+################################################################
+# 1) CREATE via entity endpoint (recommended simple CRUD path)  #
+################################################################
+
+### Create a customer (entity POST)
+POST {{baseUrl}}/Customer
+Content-Type: {{json}}
+Accept: application/json
+
+{
+  "name": "Stark Industries",
+  "email": "contact@stark.example"
+}
+
+### Verify creation by email filter
+GET {{baseUrl}}/Customers?$filter=email eq 'contact@stark.example'&$select=ID,name,email
+Accept: application/json
+
+
+
+##############################################################
+# 2) CREATE via custom action (if defined in your service)   #
+# service SalesService { action CreateCustomer(...) returns my.sales.Customer; }
+##############################################################
+
+### Create via action
+POST {{baseUrl}}/CreateCustomer
+Content-Type: {{json}}
+Accept: application/json
+
+{
+  "name": "Wayne Enterprises",
+  "email": "hello@wayne.example"
+}
+
+### Verify action result exists
+GET {{baseUrl}}/Customer?$filter=email eq 'hello@wayne.example'&$select=ID,name,email
+Accept: application/json
+
+
+
+###############################################
+# NEGATIVE TESTS (validation and duplicates) #
+###############################################
+
+### Missing name (should 400)
+POST {{baseUrl}}/Customer
+Content-Type: {{json}}
+Accept: application/json
+
+{
+  "email": "no-name@example.com"
+}
+
+### Duplicate email (should 409 if you implemented the duplicate check)
+POST {{baseUrl}}/Customer
+Content-Type: {{json}}
+Accept: application/json
+
+{
+  "name": "Duplicate Email Co",
+  "email": "contact@stark.example"
+}
+
+
+
+########################################
+# READ all (final list for inspection) #
+########################################
+GET {{baseUrl}}/Customer?$select=ID,name,email,createdAt,createdBy&$orderby=createdAt desc
+Accept: application/json
+
+
+
+
+###############################################################################
+# 2) DELETE an existing customer (SUCCESS CASE)
+# Replace the ID below with an actual ID from your seed CSV:
+# 11111111-1111-1111-1111-111111111111
+###############################################################################
+DELETE {{baseUrl}}/Customer(ID='11111111-1111-1111-1111-111111111111')
+Accept: application/json
+
+
+
+
+
+
+# 2) UPDATE name only (PATCH)
+###############################################################################
+PATCH {{baseUrl}}/Customer(ID='11111111-1111-1111-1111-111111111111')
+Content-Type: {{json}}
+Accept: application/json
+
+{
+  "name": "Acme Ltd (Updated)"
+}
+
+
+
+###############################################################################
+# 3) UPDATE email only (PATCH)
+###############################################################################
+PATCH {{baseUrl}}/Customer(ID='11111111-1111-1111-1111-111111111111')
+Content-Type: {{json}}
+Accept: application/json
+
+{
+  "email": "new-contact@acme.example"
+}
+
+
+
+###############################################################################
+# 4) UPDATE name + email (PATCH)
+###############################################################################
+PATCH {{baseUrl}}/Customer(ID='11111111-1111-1111-1111-111111111111')
+Content-Type: {{json}}
+Accept: application/json
+
+{
+  "name": "Acme Final Name",
+  "email": "final-contact@acme.example"
+}
